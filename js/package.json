@@ -1,0 +1,7 @@
+{
+  "name": "@alk-astraverse/flurent-darkness",
+  "private": true,
+  "version": "0.1.0-beta.1",
+  "scripts": {"build": "webpack --mode production", "check": "node --check src/forum.js"},
+  "devDependencies": {"flarum-webpack-config": "2.0.2", "webpack": "5.113.0", "webpack-cli": "5.1.4"}
+}

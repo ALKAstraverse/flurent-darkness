@@ -1,0 +1,77 @@
+// Palette and typography written for this package. No archived site CSS imported.
+:root {
+  --body-bg: #fff; --body-bg-light: #fff; --body-bg-shaded: #f1f1f1;
+  --body-bg-faded: rgba(255,255,255,.95);
+  --text-color: #171717; --heading-color: #111; --discussion-title-color: #111;
+  --muted-color: #666; --muted-more-color: #767676; --link-color: #1d78bd;
+  --header-bg: #fff; --header-color: #222;
+  --header-control-bg: #f1f1f1; --header-control-color: #333;
+  --header-colored-color: #222; --header-colored-control-color: #333;
+  --header-colored-control-bg: #f1f1f1;
+  --control-bg: #fafafa; --control-bg-light: #fafafa; --control-bg-shaded: #e5e5e5; --control-color: #333;
+  --button-bg: #fff; --button-color: #171717; --button-bg-hover: #ededed; --button-bg-active: #e0e0e0;
+  --button-primary-bg: #181818; --button-primary-color: #fff;
+  --button-primary-bg-hover: #292929; --button-primary-bg-active: #444;
+  --button-primary-bg-disabled: #666; --button-bg-disabled: #eee;
+  --button-inverted-bg: #fff; --button-inverted-color: #222;
+  --button-inverted-bg-hover: #eee; --button-inverted-bg-active: #ddd;
+  --code-bg: #f4f4f4; --code-color: #333; --usercard-bg: #f5f5f5;
+  --hero-bg: #fafafa; --hero-color: #171717;
+  --discussion-list-item-bg-hover: #f3f3f3; --border-radius: 16px;
+  --fd-page-bg: #fafafa; --fd-tag-bg: #181818; --fd-tag-color: #fff;
+}
+& when (@config-dark-mode = true) {
+  :root {
+    color-scheme: dark;
+    --body-bg: #211e1a; --body-bg-light: #2b2722; --body-bg-shaded: #191713;
+    --body-bg-faded: rgba(33,30,26,.95);
+    --text-color: #d8cdb7; --heading-color: #e3d6bd; --discussion-title-color: #e3d6bd;
+    --muted-color: #b6a991; --muted-more-color: #b0a28c; --link-color: #d5b779;
+    --header-bg: #211e1a; --header-color: #d8cdb7;
+    --header-control-bg: #302b24; --header-control-color: #d8cdb7;
+    --header-colored-color: #d8cdb7; --header-colored-control-color: #d8cdb7;
+    --header-colored-control-bg: #302b24;
+    --control-bg: #302b24; --control-bg-light: #393229; --control-bg-shaded: #27231d; --control-color: #d8cdb7;
+    --button-bg: #302b24; --button-color: #d8cdb7; --button-bg-hover: #3c352b; --button-bg-active: #494031;
+    --button-primary-bg: #c6ad7d; --button-primary-color: #211e1a;
+    --button-primary-bg-hover: #d4bf98; --button-primary-bg-active: #b99a65;
+    --button-primary-bg-disabled: #a28e69; --button-bg-disabled: #302b24;
+    --button-inverted-bg: #2b2722; --button-inverted-color: #d8cdb7;
+    --button-inverted-bg-hover: #3c352b; --button-inverted-bg-active: #494031;
+    --code-bg: #191713; --code-color: #d8cdb7; --usercard-bg: #2b2722;
+    --hero-bg: #2b2722; --hero-color: #d8cdb7;
+    --discussion-list-item-bg-hover: #302b24;
+    --fd-page-bg: #191713; --fd-tag-bg: #c6b58f; --fd-tag-color: #211e1a;
+  }
+}
+@import 'components.less';
+body { background: var(--fd-page-bg); }
+.Button { font-weight: 600; }
+.DiscussionListItem-title { font-weight: 600; }
+.Post-body { font-size: 15px; line-height: 1.7; }
+.Post-body img { max-width: 100%; border-radius: var(--alk-radius); }
+.Dropdown-menu, .Modal-content, .App-drawer, .Composer { background-color: var(--body-bg); color: var(--text-color); }
+.Dropdown-menu > li > a, .Dropdown-menu > li > button { border-radius: 10px; }
+#header .Search-input .FormControl { background: var(--control-bg); color: var(--text-color); border: 1px solid var(--muted-color); }
+#header .Search-input::before { color: var(--text-color); opacity: 1; }
+.Search-input .FormControl::placeholder { color: var(--muted-color); opacity: 1; }
+.TagLabel { --tag-bg: var(--fd-tag-bg) !important; --tag-color: var(--fd-tag-color) !important; background: var(--fd-tag-bg); color: var(--fd-tag-color); }
+.TagLabel-text, .TagLabel-icon { color: inherit; }
+.IndexPage .DiscussionListItem-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.DiscussionListItem { border-top: 1px solid var(--alk-border); border-radius: 0; }
+.Hero h1 { font-weight: 700; }
+@media (min-width:992px) {
+  .DiscussionPage-stream { background: var(--alk-surface); border: 1px solid var(--alk-border); border-radius: var(--alk-radius); padding: 20px; box-shadow: var(--alk-shadow); }
+  #content .IndexPage-nav .item-nav { background: var(--alk-surface); border: 1px solid var(--alk-border); border-radius: var(--alk-radius); box-shadow: var(--alk-shadow); }
+}
+.Post-header > ul { display: flex; align-items: center; flex-wrap: nowrap; }
+.Post-header .item-user { flex: 1; min-width: 0; }
+.PostUser { display: flex; align-items: baseline; }
+.PostUser-badges { display: inline-flex; margin-left: 6px; }
+.PostUser-badges .Badge { position: static; width: 18px; height: 18px; line-height: 18px; }
+.Post-header .item-meta { margin-left: auto; }
+@media (max-width:767.98px) {
+  .Post-header .Avatar { --size: 38px; }
+  .App { padding-bottom: 0; }
+  .App-content { padding-bottom: 0; }
+}

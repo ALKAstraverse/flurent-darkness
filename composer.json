@@ -1,0 +1,31 @@
+{
+  "name": "alk-astraverse/flurent-darkness",
+  "description": "A modern, minimal, monochrome and responsive theme for Flarum.",
+  "type": "flarum-extension",
+  "license": "MIT",
+  "require": {
+    "php": "^8.1",
+    "flarum/core": ">=1.8.19 <1.9.0",
+    "dalez/fluent-flarum": "~1.4.4"
+  },
+  "suggest": {
+    "fof/nightmode": "Live light/dark theme switching (tested with 1.6.0)",
+    "flarum/tags": "Tag navigation and cards",
+    "fof/polls": "Poll directory integration",
+    "fof/user-directory": "Member card layout",
+    "foskym/flarum-pagination": "Pagination and leftmost SidePane pin toolbar"
+  },
+  "extra": {
+    "flarum-extension": {
+      "title": "Flurent Darkness",
+      "category": "theme",
+      "icon": {"name": "fas fa-moon", "backgroundColor": "#211e1a", "color": "#d8cdb7"}
+    },
+    "flarum-extension-soft-dependencies": [
+      "fof/nightmode", "flarum/tags", "flarum/subscriptions", "fof/polls",
+      "fof/user-directory", "fof/byobu", "v17development/flarum-user-badges",
+      "askvortsov/flarum-categories", "foskym/flarum-pagination", "fof/pages", "fof/forum-widgets-core"
+    ]
+  },
+  "support": {"source": "https://github.com/ALKAstraverse/flurent-darkness"}
+}

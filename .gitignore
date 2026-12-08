@@ -1,0 +1,8 @@
+node_modules/
+vendor/
+.env*
+auth.json
+*.log
+*.map
+composer.lock
+.DS_Store

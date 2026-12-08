@@ -1,0 +1,248 @@
+// Geometry follows the existing 1100px / 220px / 16px home layout.
+:root {
+  --alk-sidebar-width: 220px;
+  --alk-layout-gap: 16px;
+  --alk-container-max: 1100px;
+  --alk-space-1: 4px;
+  --alk-space-2: 8px;
+  --alk-space-3: 12px;
+  --alk-space-4: 16px;
+  --alk-space-6: 24px;
+  --alk-radius: 16px;
+  --alk-control-radius: 12px;
+  --alk-control-height: 38px;
+  --alk-transition: 150ms;
+  --alk-font-small: 12px;
+  --alk-font-body: 14px;
+  --alk-font-heading: 20px;
+  --alk-line-height: 1.5;
+  --alk-weight: 600;
+  --alk-surface: #fff;
+  --alk-surface-muted: #fafafa;
+  --alk-border: #dedbd5;
+  --alk-shadow: 0 2px 12px rgba(0,0,0,.04);
+  --alk-active: #181818;
+  --alk-focus: #454545;
+  & when (@config-dark-mode = true) {
+    --alk-surface: #211e1a;
+    --alk-surface-muted: #2b2722;
+    --alk-border: #514737;
+    --alk-shadow: 0 2px 12px rgba(0,0,0,.15);
+    --alk-active: #d8cdb7;
+    --alk-focus: #d5b779;
+  }
+}
+.AlkPageHeading {
+  margin-bottom: var(--alk-space-6);
+  h1 { font-size: var(--alk-font-heading); line-height: 1.4; margin: 0; color: var(--heading-color); }
+}
+.AlkPageSubHeader.Hero {
+  margin: 12px; padding: 24px 16px; border-radius: var(--alk-radius);
+  background: var(--hero-bg); color: var(--text-color);
+  border: 1px solid var(--alk-border); box-shadow: none;
+  .container { width: 100%; max-width: var(--alk-container-max); padding: 0; }
+  .Hero-title { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0; font-size: var(--alk-font-heading); line-height: 1.5; color: inherit; }
+  .icon { flex: none; }
+}
+.AlkContainer { margin-top: 16px; }
+.AlkPageSubHeader .AlkBrandLogo { object-fit: contain; border-radius: 6px; flex: none; }
+.AlkPageSubHeader .AlkBrandLogo { width: 48px; height: 48px; }
+.IndexPage[data-alk-index="true"] .DiscussionList > .Pagination {
+  display: block; width: 100%; margin: 12px 0; padding: 0;
+  > .IndexPage-toolbar-view { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 0; padding: 0; }
+  > .IndexPage-toolbar-view > li { margin: 0; }
+}
+.AlkCompactHero .Hero {
+  background: transparent; border: 0; box-shadow: none; margin: 0 0 24px; text-align: left;
+  .container, .containerNarrow { width: auto; max-width: none; padding: 0; }
+  h2 { font-size: var(--alk-font-heading); margin: 0 0 16px; }
+}
+#content {
+  .Hero > .container { max-width: 100%; }
+  .sideNavOffset { min-width: 0; align-self: start; }
+  .IndexPage-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .IndexPage-toolbar-action { margin-left: auto; float: none; }
+  .IndexPage-toolbar-view { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .IndexPage-toolbar-view > li { margin: 0; }
+  .Placeholder { margin: 16px 0; padding: 24px 16px; background: var(--alk-surface-muted); border: 1px dashed var(--alk-border); border-radius: var(--alk-control-radius); }
+  .Placeholder p { font-size: var(--alk-font-body); color: var(--muted-color); margin: 0; line-height: 1.6; }
+  .Button:not(.FoFLogInButton):not(.Button--link):not(.Button--flat):not(.UserBadge) { background-image: none; box-shadow: none; }
+  .FormControl:not(.Search-input input) { background-image: none; border-color: var(--alk-border); }
+  .DiscussionListItem-title { white-space: nowrap; text-overflow: ellipsis; }
+  .DiscussionListItem { box-shadow: none; border-color: var(--alk-border); }
+  .DiscussionListItem .DiscussionListItem-title { color: var(--discussion-title-color); }
+  .PollShowcase-title { margin: 0 0 12px; font-size: 17px; color: var(--heading-color); }
+  .PollShowcase--ended { margin-top: 24px; }
+  .PollShowcase--item, .PollGroupListItem-polls { border: 1px solid var(--alk-border); box-shadow: none; background: var(--alk-surface); border-radius: var(--alk-control-radius); padding: 16px; }
+  .BadgeOverviewTitle { font-size: var(--alk-font-heading); margin: 0 0 24px; }
+  .BadgeCategory { margin-bottom: 24px; }
+  .BadgeTable { margin-top: 12px; table-layout: fixed; width: 100%; }
+  .BadgeTable th, .BadgeTable td { padding: 12px 8px; overflow-wrap: anywhere; vertical-align: middle; }
+  .BadgeTable tbody td:first-child { width: 35%; }
+  .BadgeTable th:first-child { width: 35%; }
+  .BadgeTable tbody tr { border-color: var(--alk-border); }
+  .BadgeContainer, .BadgeUserListInfo { background: var(--alk-surface-muted); color: var(--text-color); border: 1px solid var(--alk-border); border-radius: var(--alk-control-radius); }
+  .BadgeContainer .BadgeDescription { white-space: normal; height: auto; }
+  .BadgeTableRewarded { color: var(--muted-color); }
+  .SettingsPage > ul > li { background: var(--alk-surface); border: 1px solid var(--alk-border); box-shadow: none; border-radius: var(--alk-control-radius); padding: 16px; }
+  .SettingsPage label, .SettingsPage legend { color: var(--text-color); }
+  .PostsUserPage { box-shadow: none; background: transparent; padding: 0; }
+  .UserHero { background: var(--alk-surface); color: var(--text-color); box-shadow: none; margin: 16px auto; max-width: var(--alk-container-max); }
+  .UserHero .darkenBackground, .UserCard--directory .darkenBackground { background: transparent; }
+  .UserHero .container { padding-top: 24px; padding-bottom: 24px; }
+  .UserHero .UserCard-profile, .UserHero .UserCard-identity, .UserHero .UserCard-info { color: var(--text-color); }
+  .UserDirectoryList-users { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); grid-auto-rows: 1fr; gap: 12px; margin: 0; }
+  .UserDirectoryList-users > li, .UserDirectoryList .User { display: flex; margin: 0; min-width: 0; }
+  .UserDirectoryList .User { width: 100%; }
+  .UserDirectoryList .UserCard--directory { width: 100%; margin: 0; background: var(--alk-surface); color: var(--text-color); border: 1px solid var(--alk-border); border-radius: var(--alk-control-radius); box-shadow: none; }
+  .UserDirectoryList .UserCard--directory .UserCard-profile { padding: 0; text-align: left; display: grid; grid-template-columns: 40px minmax(0,max-content) minmax(0,1fr); grid-template-rows: auto 1fr; column-gap: 8px; align-items: center; }
+  .UserDirectoryList .UserCard--directory .UserCard-avatar { display: inline-block; float: none; width: auto; margin: 0 8px 0 0; }
+  .UserDirectoryList .UserCard--directory .Avatar { --size: 40px; width: 40px; height: 40px; line-height: 36px; font-size: 18px; box-shadow: none; }
+  .UserDirectoryList .UserCard-identity { display: contents; font-size: 16px; color: var(--text-color); }
+  .UserDirectoryList .UserCard-identity > a { display: contents; }
+  .UserDirectoryList .UserCard-avatar { grid-column: 1; grid-row: ~"1 / 3"; }
+  .UserDirectoryList .username { grid-column: 2; grid-row: 1; }
+  .UserDirectoryList .username { white-space: normal; overflow-wrap: anywhere; color: var(--text-color); font-size: 16px; }
+  .UserDirectoryList .UserCard--directory .UserCard-info { grid-column: ~"2 / 4"; grid-row: 2; margin: 4px 0 0; padding: 0; width: auto; min-width: 0; color: var(--muted-color); align-self: start; }
+  .UserDirectoryList .UserCard--directory .UserCard-info > li { display: block; width: auto; white-space: normal; }
+  .UserDirectoryList .UserCard-badges { grid-column: 3; grid-row: 1; position: static; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; max-width: 72px; }
+  .UserDirectoryList .UserCard-badges > li { flex: none; margin: 0; }
+  .UserDirectoryList .UserCard-controls { position: relative; color: var(--text-color); }
+  .UserDirectorySearchInput { border: 1px solid var(--alk-border); background: var(--alk-surface-muted); }
+  .UserDirectorySearchInput input { margin: 0; min-width: 0; }
+  .TagCategoryList > .TagCategory { margin-bottom: 16px; }
+  .TagCategory .TagCategory-content {
+    background: var(--alk-surface); color: var(--text-color); border: 1px solid var(--alk-border);
+    border-left: 3px solid var(--alk-category-color, var(--alk-border)); border-radius: var(--alk-control-radius);
+    box-shadow: none; padding: 16px; gap: 16px;
+  }
+  .TagCategory .TagCategory-name { font-size: 17px; overflow-wrap: anywhere; }
+  .TagCategory .TagCategory-description, .TagCategory .StatWidget-label,
+  .TagCategory .LastDiscussion-bottomRow, .TagCategory .LastDiscussion-usernameLink { color: var(--muted-color); }
+  .TagCategory .LastDiscussion, .TagCategory .LastDiscussion-topRow { color: var(--text-color); }
+  .TagCategory .TagCategory-alignStart { min-width: 0; flex: 1; max-width: none; }
+  .TagCategory .TagCategory-icon { color: var(--alk-category-color, var(--text-color)); padding: 0 12px 0 0; }
+  .TagCategory .TagCategory-icon .fa-stack { font-size: 17px; width: 40px; height: 40px; line-height: 40px; }
+  .TagCategory .TagCategory-main { min-width: 0; padding: 0; }
+  .TagCategory .TagCategory-alignEnd { flex-shrink: 0; }
+  .TagCategory .TagCategory-stats { padding: 0; }
+  .StatWidgetList > .StatWidget { border-color: var(--alk-border); }
+  .TagCategory .TagCategory-lastDiscussion { width: 190px; min-width: 0; padding: 0 0 0 12px; }
+  .LastDiscussion-topRow { overflow-wrap: anywhere; }
+  .TagTiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 16px; overflow: visible; margin: 0; }
+  .TagTiles > .TagTile { float: none; width: auto; margin: 0; height: auto; min-width: 0; box-shadow: none; background: var(--alk-surface); border: 1px solid var(--alk-border); border-radius: var(--alk-control-radius); }
+  .TagTile .TagTile-info { position: static; padding: 16px; color: var(--text-color); overflow: visible; }
+  .TagTile .TagTile-name, .TagTile .icon { color: var(--text-color); }
+  .TagTile-description { color: var(--muted-color); opacity: 1; }
+  .TagTile-lastPostedDiscussion { position: static; height: auto; margin: 0 16px; padding: 12px 0; border-color: var(--alk-border); color: var(--muted-color); }
+  .AlkDocumentPanel { --ink: var(--text-color); --ink-soft: var(--muted-color); --ink-faint: var(--muted-color); --paper: var(--alk-surface); --line: var(--alk-border); --line-soft: var(--alk-border); --accent: var(--link-color); --accent-soft: var(--control-bg); }
+  .AlkDocumentPanel .site-header { padding-top: 16px; }
+  .AlkDocumentPanel :is(h1,h2,h3,h4,h5,h6) { color: var(--heading-color); }
+  .AlkDocumentPanel .doc-tabs a.active { color: var(--button-primary-color); }
+  .AlkDocumentPanel .page-wrapper { max-width: 100%; }
+  .FofWidgets-topWidgetSection { margin-top: 16px; gap: 12px; }
+  .FofWidgets-Widget-content { border-radius: var(--alk-control-radius); background: var(--alk-surface-muted); color: var(--muted-color); }
+  .DiscussionHero { background: var(--alk-surface); color: var(--text-color); border: 1px solid var(--alk-border); box-shadow: none; }
+  .DiscussionHero.DiscussionHero--colored { background: var(--alk-surface) !important; color: var(--text-color) !important; }
+  .DiscussionHero.DiscussionHero--colored h1 { color: var(--text-color) !important; }
+}
+.Modal-content, .Modal-body, .Modal-footer, .Dropdown-menu, .NotificationList-header, .Composer {
+  background-image: none; color: var(--text-color);
+}
+.Button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--alk-focus); outline-offset: 2px;
+}
+.DiscussionPage-nav .Button-label { white-space: normal; }
+@media (prefers-reduced-motion:reduce) { .Button, .FormControl { transition: none; } }
+@media (min-width:992px) {
+  #content .AlkLayout, #content .sideNavContainer { display: flex; gap: var(--alk-layout-gap); align-items: flex-start; }
+  #content .sideNav { width: var(--alk-sidebar-width); flex: 0 0 var(--alk-sidebar-width); padding: 0; margin-right: 0; overflow: visible; white-space: normal; float: none; }
+  #content .sideNav > ul { width: 100%; margin: 30px 0 0; }
+  #content .sideNav > ul > li { display: block; width: auto; margin: 0 0 12px; }
+  #content .sideNav .Dropdown--select .Dropdown-menu > li { display: block; margin: 4px 0; padding: 0; }
+  #content .sideNav .Dropdown--select .Dropdown-menu { white-space: normal; overflow: visible; }
+  #content .sideNav .Dropdown--select .Dropdown-menu > li:first-child { width: auto; }
+  #content .sideNav .Dropdown--select .Dropdown-menu > li > a {
+    display: flex; align-items: center; gap: 8px;
+    white-space: nowrap; padding: 8px 2px; line-height: 22px;
+    font-size: 13px; font-weight: 600; min-height: 38px;
+  }
+  #content .sideNav .Dropdown--select .Dropdown-menu > li > a .Button-icon {
+    flex: 0 0 16px; width: 16px; float: none; margin: 0; font-size: 14px;
+  }
+  #content .sideNav .Dropdown--select .Dropdown-menu > li > a .Button-label { margin: 0; font-size: inherit; }
+  #content .sideNav::after { display: none; }
+  #content .sideNav .item-nav { padding: 10px 8px; }
+  #content .sideNav .Dropdown-menu > li.active > a { color: var(--alk-active); }
+  #content .sideNav .Dropdown-menu > li::before,
+  #content .sideNav .Dropdown-menu > li::after { content: none; }
+  #content .sideNavOffset { margin: 30px 0 0; flex: 1; background: var(--alk-surface); border: 1px solid var(--alk-border); border-radius: var(--alk-radius); box-shadow: var(--alk-shadow); padding: 16px; }
+}
+// Unpinned uses the normal Fluent layout and native overlay. Only a pinned,
+// active pane enables the existing fixed-centre three-column reading layout.
+@media (min-width:1100px) {
+  .App--discussion {
+    --alk-reading-width: ~"clamp(460px, calc(100% - 720px), 800px)";
+    --pane-width: ~"min(400px, calc((100vw - clamp(460px, calc(100vw - 720px), 800px)) / 2 - 20px))";
+  }
+  // Cancel native pinned expansion, while retaining Fluent's normal header size.
+  .hasPane.panePinned .App-header .container { width: var(--alk-container-max); max-width: 100%; }
+  #app.App--discussion .App-content { margin-left: 0; }
+  #app.hasPane.panePinned .DiscussionPage-discussion {
+    width: 100%; max-width: 100%; margin-inline: 0;
+  }
+  #app.hasPane.panePinned .DiscussionPage-discussion > .container {
+    width: 100%; max-width: 100%; min-width: 0;
+    margin-inline: 0; padding-inline: 0;
+    grid-template-columns: minmax(0,1fr) var(--alk-reading-width) minmax(0,1fr);
+    grid-template-areas: '. stream nav';
+    gap: 0;
+  }
+  #app.hasPane.panePinned .DiscussionPage-nav {
+    width: ~"clamp(140px, 11vw, 170px)"; min-width: 0;
+    margin-left: 20px; justify-self: start;
+  }
+  #app.hasPane.panePinned .DiscussionHero {
+    width: var(--alk-reading-width); max-width: 100%; margin-inline: auto;
+  }
+  #app.hasPane.panePinned .DiscussionHero > .container {
+    width: 100%; max-width: 100%; margin-inline: 0; padding-inline: 16px;
+  }
+  #app .DiscussionPage-list .Pagination {
+    display: flex; flex-wrap: nowrap; justify-content: center; align-items: center;
+  }
+  #app .DiscussionPage-list .Pagination .Button { display: inline-flex; align-items: center; justify-content: center; width: 30px; min-width: 30px; height: 36px; padding: 0; }
+  #app .DiscussionPage-list .Pagination .IndexPage-toolbar-view { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 3px; padding: 0; margin: 0; }
+  #app .DiscussionPage-list .Pagination .IndexPage-toolbar-view > li { margin: 0; padding: 0; flex: 0 0 auto; }
+  #app .DiscussionPage-list .Pagination input { width: 30px; min-width: 0; height: 36px; margin: 0; padding-inline: 2px; box-sizing: border-box; }
+  #app .DiscussionPage-list .AlkPanePin .icon { transform: rotate(45deg); }
+  #app .DiscussionPage-list .AlkPanePin.active .icon { transform: none; }
+}
+// Keep Fluent's own Back component in the spare desktop gutter. Its zero-width
+// slot also keeps Fluent's overflow measurement identical to Index.
+@media (min-width:1200px) {
+  #header-primary { position: relative; }
+  #header-primary .item-back { position: absolute; left: -42px; top: 0; width: 0; }
+  #header-primary .item-back > .Button { position: absolute; left: 0; width: 36px; }
+}
+@media (max-width:991.98px) {
+  #content .TagCategory .TagCategory-alignEnd { flex-wrap: wrap; }
+  #content .TagCategory .TagCategory-lastDiscussion { width: 165px; }
+}
+@media (min-width:768px) and (max-width:991.98px) {
+  #content .sideNav { max-width: 100%; overflow-x: auto; }
+  #content .Hero > .container { width: auto; }
+  #content .DiscussionPage-nav { width: 150px; }
+  #content .DiscussionPage-nav .Button-label { white-space: normal; }
+}
+@media (max-width:767.98px) {
+  .AlkPageHeading { margin: 16px 0; }
+  #content .App-titleControl > .Button { border: 0; border-radius: 0; }
+  #content .UserDirectoryList-users { grid-template-columns: 1fr; }
+  #content .TagCategory .TagCategory-content { gap: 12px; }
+  #content .TagCategory .TagCategory-alignEnd { margin: 0; align-items: stretch; }
+  #content .TagCategory .TagCategory-lastDiscussion { width: 100%; margin-top: 8px; padding: 8px 0 0; border-color: var(--alk-border); }
+  #content .TagCategory .LastDiscussion-content { flex-direction: column-reverse; }
+  #content .TagCategory .LastDiscussion-topRow { margin: 0; }
+  #content .UserDirectoryList .UserCard--directory .Button { color: var(--text-color) !important; }
+}
